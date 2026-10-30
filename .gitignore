@@ -1,0 +1,14 @@
+.env
+**/.env
+**/__pycache__/
+**/*.py[cod]
+**/.pytest_cache/
+**/node_modules/
+**/dist/
+backend/uploads/*
+!backend/uploads/.gitkeep
+backend/generated_notes/*
+!backend/generated_notes/.gitkeep
+backend/.venv/
+frontend/.vite/
+.DS_Store
