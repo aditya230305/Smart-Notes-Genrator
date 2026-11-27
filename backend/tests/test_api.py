@@ -83,6 +83,27 @@ def test_generate_notes_reports_invalid_gemini_key(monkeypatch):
     assert "rejected GEMINI_API_KEY as invalid" in response.json()["detail"]
 
 
+def test_generate_notes_reports_unavailable_model(monkeypatch):
+    from app.config import settings
+    from app.services import gemini
+    from google.genai.errors import ClientError
+
+    class FakeModels:
+        def generate_content(self, **_kwargs):
+            raise ClientError(404, {"error": {"message": "Model not found", "status": "NOT_FOUND"}})
+
+    class FakeClient:
+        models = FakeModels()
+
+    monkeypatch.setattr(settings, "gemini_api_key", "test-key")
+    monkeypatch.setattr(settings, "gemini_model", "gemini-obsolete")
+    monkeypatch.setattr(gemini.genai, "Client", lambda **_kwargs: FakeClient())
+    response = client.post("/api/generate-notes", json={"transcript": "A lecture transcript."})
+    assert response.status_code == 503
+    assert "gemini-obsolete" in response.json()["detail"]
+    assert "GEMINI_MODEL" in response.json()["detail"]
+
+
 def test_export_and_download_docx(tmp_path, monkeypatch):
     from app.config import settings
 

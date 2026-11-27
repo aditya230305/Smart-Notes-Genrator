@@ -33,7 +33,7 @@ python -m pip install -r requirements.txt
 cp .env.example .env
 ```
 
-Set `GEMINI_API_KEY` in `backend/.env`. The model defaults to `gemini-2.5-flash`; set `GEMINI_MODEL` to another supported model if desired. The API key is read only by Python and is never sent to or embedded in the frontend.
+Set `GEMINI_API_KEY` in `backend/.env`. The model defaults to `gemini-3.5-flash-lite`; set `GEMINI_MODEL` to another supported text-generation model available to your API key if desired. The API key is read only by Python and is never sent to or embedded in the frontend.
 
 ```bash
 uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
@@ -60,7 +60,7 @@ The included [frontend/vercel.json](./frontend/vercel.json) enables SPA routes o
 1. Push the project to a GitHub repository. Confirm your real API key is not committed; `backend/.env` is ignored by Git.
 2. In Render, create a **Blueprint** from the repository and select the `render.yaml` configuration. When prompted, set:
    - `GEMINI_API_KEY`: your Gemini API key (keep this only in Render's backend environment).
-   - `GEMINI_MODEL`: a model ID currently available to that key and supporting `generateContent`.
+   - `GEMINI_MODEL`: `gemini-3.5-flash-lite` by default, or another model currently available to that key and supporting `generateContent`.
    - `CORS_ORIGINS`: temporarily `http://localhost:5173`, or the final Vercel deployment origin if already known.
 3. Wait for the Render service to deploy. Copy its HTTPS service URL, for example `https://smart-notes-api.onrender.com`.
 4. Import the same GitHub repository into Vercel and set **Root Directory** to `frontend`. Add the build-time environment variable `VITE_API_URL` with the Render HTTPS URL (no trailing slash), then deploy.

@@ -55,6 +55,14 @@ Lecture transcript:
         raise HTTPException(status_code=502, detail="Gemini returned notes in an unexpected format. Please try again.") from exc
     except ClientError as exc:
         message = str(exc).lower()
+        if exc.status == 404 or "model not found" in message or "is not found" in message:
+            raise HTTPException(
+                status_code=503,
+                detail=(
+                    f"Gemini model '{settings.gemini_model}' is unavailable to this API key. "
+                    "Set GEMINI_MODEL to a supported text-generation model in the backend environment and redeploy."
+                ),
+            ) from exc
         if "api_key_invalid" in message or "api key not valid" in message:
             raise HTTPException(
                 status_code=503,
