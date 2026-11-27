@@ -2,6 +2,14 @@
 
 Smart Notes Generator turns lecture transcripts into organized study notes with Google Gemini and exports them as Microsoft Word documents. The React dashboard supports PDF, DOCX, and legacy DOC uploads, study preferences, an extracted-text preview, and a browser-based notes library.
 
+## Live demo
+
+Try the deployed app: [Smart Notes Generator](https://smart-notes-genrator-six.vercel.app/)
+
+## Screenshot
+
+![Smart Notes Generator dashboard](docs/screenshots/dashboard.png)
+
 ## Features
 
 - Extract selectable text from PDF and DOCX transcripts.
