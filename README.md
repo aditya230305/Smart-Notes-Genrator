@@ -53,6 +53,28 @@ npm run dev
 
 Open the Vite URL shown in the terminal (by default, [http://127.0.0.1:5173](http://127.0.0.1:5173)). To use a different backend URL, set `VITE_API_URL` in a frontend `.env` file, for example `VITE_API_URL=http://127.0.0.1:8000`.
 
+## Free deployment (Vercel + Render)
+
+The included [frontend/vercel.json](./frontend/vercel.json) enables SPA routes on Vercel, and [render.yaml](./render.yaml) describes a free Render web service for the API. These free tiers are suitable for demos and hobby projects; service limits and terms can change.
+
+1. Push the project to a GitHub repository. Confirm your real API key is not committed; `backend/.env` is ignored by Git.
+2. In Render, create a **Blueprint** from the repository and select the `render.yaml` configuration. When prompted, set:
+   - `GEMINI_API_KEY`: your Gemini API key (keep this only in Render's backend environment).
+   - `GEMINI_MODEL`: a model ID currently available to that key and supporting `generateContent`.
+   - `CORS_ORIGINS`: temporarily `http://localhost:5173`, or the final Vercel deployment origin if already known.
+3. Wait for the Render service to deploy. Copy its HTTPS service URL, for example `https://smart-notes-api.onrender.com`.
+4. Import the same GitHub repository into Vercel and set **Root Directory** to `frontend`. Add the build-time environment variable `VITE_API_URL` with the Render HTTPS URL (no trailing slash), then deploy.
+5. Copy the Vercel production domain (for example `https://your-project.vercel.app`). In Render's service environment, set `CORS_ORIGINS` to that exact origin, with no path or trailing slash, and redeploy. For local development plus production, use a comma-separated value such as `http://localhost:5173,https://your-project.vercel.app`.
+6. Verify `https://<your-render-service>.onrender.com/api/health`, then try an upload and generation from the Vercel site.
+
+The Vercel `VITE_API_URL` value is public by design; **never** put `GEMINI_API_KEY` in Vercel or any `VITE_` variable. If you change Vercel's domain, update Render's `CORS_ORIGINS`.
+
+### Free-tier limitations
+
+- Render free web services can spin down when idle, so the first request afterward may take around a minute. A generation request can appear to wait during a cold start.
+- Free Render services have an ephemeral filesystem. Generated DOCX files and server-side history downloads can disappear after a spin-down, restart, or deploy. Users should download notes when created. Persistent server-side history requires storage that survives restarts, which is not included in this no-database free setup.
+- Gemini usage is subject to Google's API availability, model access, rate limits, and quota.
+
 ## Tests and production build
 
 Backend API, PDF/DOCX extraction, and DOCX export tests:
